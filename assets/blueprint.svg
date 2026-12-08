@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="208" viewBox="0 0 310 208">
+<defs>
+<pattern id="grid" width="31" height="26" patternUnits="userSpaceOnUse"><path d="M31 0H0V26" fill="none" stroke="#98caff" stroke-opacity=".18"/></pattern>
+<g id="can"><path d="M-12 0h24v76h-24zM-12 4h24m-24 68h24M-10 0v-4h5v-5H5v5h5v4M-5-5H5M-12 20h24m-24 35h24M-8 27v20m4-20v14m8-14v20M19 0h9m-9 76h9M24 0v76m-3-73 6-6m-6 82 6-6"/></g>
+<g id="tube"><path d="M-10 0H10V65H-10ZM-10 4H10M-10 61H10M-5 0l4-34h2L5 0M-10 20H10M-10 53H10M-5 25v22M0 25v15M5 25v22"/></g>
+<g id="tool"><path d="M0 0h76v19H0zM5 1v17M71 1v17M12 5h52v9H12zM76 6h6l22 3-22 3h-6M0 7h-24v-5h-4v15h4v-6H0M3 19l-10 31H6l10-31M20 19l-3 14 9 7-3-21M0-9h76M0-13v8m76-8v8"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h310v208H0z"/>
+<g stroke="#a3d6ff" stroke-opacity=".62" stroke-width="1.35" fill="none" stroke-linejoin="round">
+<use href="#can" transform="translate(55 15) rotate(26)"/>
+<use href="#tool" transform="translate(131 40) rotate(-13)"/>
+<use href="#tube" transform="translate(270 54) rotate(26)"/>
+<use href="#tool" transform="translate(51 153) rotate(-13)"/>
+<use href="#can" transform="translate(209 115) rotate(26)"/>
+<path d="M265 150h32v28h-32zM265 150l14-8h31l-13 8m0 28 13-9v-27m-30 8 13-8m-13 8v28"/>
+</g></svg>
