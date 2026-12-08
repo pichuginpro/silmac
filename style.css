@@ -347,3 +347,11 @@ header:has(.mast){box-shadow:none;border-bottom:1px solid #dce5f1}
 .quickPicker .quickRemove{display:block;width:100%;margin-top:8px;padding:6px 0;font-size:14px;font-weight:500;color:var(--muted);text-align:center;height:auto}
 .quickPicker .quickRemove:hover{color:#ad3016}
 .filterBadge{background:white;color:var(--blue);font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 5px;border-radius:20px;display:inline-grid;place-items:center;line-height:1}
+.swatches{position:absolute;bottom:11px;left:11px;display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 7px;background:white;border-radius:6px;z-index:1}
+.swatches i{width:10px;height:10px;border-radius:50%;border:1px solid #102d5233;flex:none}
+.shot:has(.swatches) .packsize{max-width:calc(100% - 122px)}
+@media(max-width:620px){
+ .swatches{bottom:5px;left:5px;height:20px;padding:0 5px;gap:3px;border-radius:5px}
+ .swatches i{width:8px;height:8px}
+ .shot:has(.swatches) .packsize{max-width:calc(100% - 86px)}
+}

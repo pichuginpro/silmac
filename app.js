@@ -306,6 +306,8 @@ document.addEventListener('click',event=>{
  if(trigger)openPicker(trigger)
 })
 
+const colorPalette={Белый:'#fff',Серый:'#a6aeb8',Черный:'#1b1e23',Коричневый:'#78432c','Антрацит RAL 7016':'#383e42',Прозрачный:'repeating-linear-gradient(45deg,#c9d2de 0 2px,#fff 2px 4px)'};
+function swatches(g){if(!g.colors?.length)return '';return `<span class="swatches" title="Цвета: ${g.colors.join(', ')}" aria-label="Доступные цвета: ${g.colors.join(', ')}">${g.colors.map(c=>`<i style="background:${colorPalette[c]||'#393e42'}"></i>`).join('')}</span>`}
 function card(g,quick=false){
  const compact = ['Пистолеты','Аксессуары'].includes(g.cat) || [116,117,112,113].includes(g.id)
  const badge = g.mark ? `<span class="tag" data-mark="${g.mark}">${g.mark}</span>` : ''
@@ -313,7 +315,7 @@ function card(g,quick=false){
   <a href="#product/${g.id}">
    <div class="shot item${g.id} ${compact?'compact':''}">
     ${g.brand.includes('/')?'':`<img class="stamp" src="assets/${g.brand}.svg" alt="${g.brand}">`}
-    ${badge}${pack(g)}<span class="packsize">${g.pack}</span>
+    ${badge}${pack(g)}${swatches(g)}<span class="packsize">${g.pack}</span>
    </div>
    <h3>${g.brand} ${g.model}</h3><p>${g.name}</p>
   </a>
@@ -496,7 +498,7 @@ document.addEventListener('submit',e=>{
 });
 window.addEventListener('keydown',e=>{if(!pending)return;if(e.key==='Escape')closePanel();if(e.key==='Tab'){let a=$('[data-act=cancel]'),b=$('[data-act=apply]');if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}});
 let rotation,specFile=null,quoteFile=null,specDraft={}
-function colors(g){if(!g.parent)return '';let palette={Белый:'#fff',Серый:'#aaa',Черный:'#18191b',Коричневый:'#78432c',Прозрачный:'repeating-linear-gradient(45deg,#ccc 0 2px,white 2px 5px)'};return `<div class="pal"><b>Цвет</b><div>${g.variants.map(v=>`<button data-act="shade" data-id="${v.id}" aria-pressed="${v.id===g.id}"><i style="background:${palette[v.color]||'#393e42'}"></i>${v.color}</button>`).join('')}</div></div>`}
+function colors(g){if(!g.parent)return '';return `<div class="pal"><b>Цвет</b><div>${g.variants.map(v=>`<button data-act="shade" data-id="${v.id}" aria-pressed="${v.id===g.id}"><i style="background:${colorPalette[v.color]||'#393e42'}"></i>${v.color}</button>`).join('')}</div></div>`}
 
 function spec(){return `${crumb('Спецификация')}<h1>Загрузить спецификацию</h1><form id="request" class="quote"><section><h2>Список закупки</h2><p>Менеджер проверит ассортимент и количество, уточнит наличие и подготовит предложение с ценами и сроками.</p><label class="upload">${ic('upload')}${file?'Заменить файл':'Выбрать файл'}<input type="file" id="file" accept=".xls,.xlsx,.pdf,.csv,.txt"></label><p class="small">Excel, PDF, CSV или TXT до 20 МБ</p><div id="picked">${picked()}</div>${area('notes','Комментарий','Срок поставки и допустимые замены')}</section><section class="side"><h2>Куда ответить</h2>${input('company','Компания','',true)}${input('city','Город поставки','',true)}${input('contact','Телефон или почта','',true)}<p id="error" role="alert"></p><button type="submit" class="btn">Проверить заявку</button><p class="small">Демонстрационный режим. Файл остаётся на устройстве, отправка отключена.</p></section></form>`}
 
