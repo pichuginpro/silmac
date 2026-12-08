@@ -262,7 +262,7 @@ header:has(.mast){box-shadow:none;border-bottom:1px solid #dce5f1}
 .quickPicker button:disabled{opacity:.4}
 .quickPicker small{display:block;margin:8px 0 14px;color:#52657b}
 .quickPicker .btn{width:100%;font-size:15px;min-height:44px}
-@media(max-width:620px){#results .cardbot{gap:4px;margin-inline:0}#results .cardbot .btn{font-size:13px;letter-spacing:-.03em}#results .cardbot .btn svg{display:none}.quickBuy{flex-basis:36px}.quickBuy svg{width:19px}}
+@media(max-width:620px){#results .cardbot{gap:4px;margin-inline:5px}#results .cardbot .btn{font-size:13px;letter-spacing:-.03em}#results .cardbot .btn svg{display:none}.quickBuy{flex-basis:36px}.quickBuy svg{width:19px}}
 .shot.item485412420913 img.original,.sku .bigshot img[src$="485412420913.jpg"]{filter:brightness(1.075);mix-blend-mode:multiply}
 
 .catalogbar .brandFilter{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none;padding:0}
